@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>House of Mods - Premium Auto Modifications | Bethany, OK</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #1a1a2e;
+            --secondary: #16213e;
+            --accent: #e94560;
+            --light: #f4f4f4;
+            --white: #ffffff;
+            --gray: #888;
+            --border: #ddd;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: var(--light);
+        }
+
+        /* Header */
+        .top-bar {
+            background: var(--primary);
+            color: var(--white);
+            padding: 12px 0;
+            font-size: 14px;
+        }
+
+        .top-bar-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .phone-link {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 16px;
+            transition: color 0.3s;
+        }
+
+        .phone-link:hover {
+            color: var(--accent);
+        }
+
+        header {
+            background: var(--secondary);
+            color: var(--white);
+            padding: 30px 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 2.8em;
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+        }
+
+        .tagline {
+            font-size: 1.2em;
+            color: var(--light);
+            font-weight: 300;
+        }
+
+        /* Navigation */
+        nav {
+            background: var(--white);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: var(--primary);
+            text-decoration: none;
+            padding: 18px 25px;
+            display: inline-block;
+            font-weight: 600;
+            transition: all 0.3s;
+            border-bottom: 3px solid transparent;
+        }
+
+        nav a:hover {
+            color: var(--accent);
+            border-bottom: 3px solid var(--accent);
+        }
+
+        /* Main Content */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        section {
+            background: var(--white);
+            margin: 30px 0;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.08);
+        }
+
+        h2 {
+            color: var(--primary);
+            font-size: 2.2em;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid var(--accent);
+        }
+
+        /* About Section */
+        .about-content {
+            font-size: 1.1em;
+            line-height: 1.8;
+            color: #555;
+        }
+
+        /* Hours Section */
+        .hours-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .day-hours {
+            background: var(--light);
+            padding: 15px 20px;
+            border-radius: 5px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-left: 4px solid var(--accent);
+        }
+
+        .day {
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .hours {
+            color: #555;
+            font-weight: 500;
+        }
+
+        /* Map Section */
+        .map-container {
+            width: 100%;
+            height: 450px;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.15);
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        /* Reviews Section */
+        .review {
+            background: var(--light);
+            padding: 25px;
+            margin: 15px 0;
+            border-radius: 8px;
+            border-left: 4px solid var(--accent);
+        }
+
+        .review-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+            flex-wrap: wrap;
+        }
+
+        .reviewer-name {
+            font-weight: 700;
+            color: var(--primary);
+            font-size: 1.1em;
+        }
+
+        .stars {
+            color: #ffc107;
+            font-size: 1.2em;
+        }
+
+        .review-body {
+            color: #555;
+            line-height: 1.6;
+            font-size: 1em;
+        }
+
+        .show-more-btn {
+            background: var(--accent);
+            color: var(--white);
+            border: none;
+            padding: 15px 40px;
+            font-size: 1em;
+            font-weight: 600;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 20px auto;
+            display: block;
+            transition: all 0.3s;
+        }
+
+        .show-more-btn:hover {
+            background: #d63850;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(233, 69, 96, 0.3);
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        /* Contact Form */
+        .form-grid {
+            display: grid;
+            gap: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        label {
+            color: var(--primary);
+            font-weight: 600;
+            margin-bottom: 8px;
+            font-size: 1em;
+        }
+
+        input, textarea, select {
+            padding: 14px;
+            border: 2px solid var(--border);
+            border-radius: 5px;
+            font-size: 1em;
+            font-family: inherit;
+            transition: border-color 0.3s;
+        }
+
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+
+        textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        button[type="submit"] {
+            background: var(--accent);
+            color: var(--white);
+            border: none;
+            padding: 16px 40px;
+            font-size: 1.1em;
+            font-weight: 600;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 10px;
+        }
+
+        button[type="submit"]:hover {
+            background: #d63850;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(233, 69, 96, 0.3);
+        }
+
+        .form-status {
+            margin-top: 15px;
+            padding: 15px;
+            border-radius: 5px;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        .success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--primary);
+            color: var(--white);
+            text-align: center;
+            padding: 30px 20px;
+            margin-top: 50px;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-info {
+            margin-bottom: 20px;
+            font-size: 1.1em;
+        }
+
+        .footer-info p {
+            margin: 8px 0;
+        }
+
+        .footer-info a {
+            color: var(--white);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-info a:hover {
+            color: var(--accent);
+        }
+
+        /* Square Payment */
+        .payment-section {
+            margin-top: 30px;
+        }
+
+        #payment-form {
+            max-width: 500px;
+            margin: 20px auto;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2em;
+            }
+
+            h2 {
+                font-size: 1.8em;
+            }
+
+            section {
+                padding: 25px 20px;
+            }
+
+            nav a {
+                padding: 15px 15px;
+                font-size: 0.95em;
+            }
+
+            .top-bar-content {
+                justify-content: center;
+                text-align: center;
+            }
+
+            .hours-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Top Bar with Phone -->
+    <div class="top-bar">
+        <div class="top-bar-content">
+            <div>📍 5100 N Rockwell Ave, Bethany, OK 73008</div>
+            <a href="tel:+14057870715" class="phone-link">📞 (405) 787-0715</a>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header>
+        <div class="header-content">
+            <h1>House of Mods</h1>
+            <p class="tagline">Premium Automotive Modifications & Custom Work</p>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-content">
+            <a href="#about">About</a>
+            <a href="#hours">Hours</a>
+            <a href="#location">Location</a>
+            <a href="#reviews">Reviews</a>
+            <a href="#contact">Contact</a>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container">
+        <!-- About Section -->
+        <section id="about">
+            <h2>About House of Mods</h2>
+            <div class="about-content">
+                <p>Welcome to House of Mods, your premier destination for professional automotive modifications in Bethany, Oklahoma. Under the expert guidance of owner Rudy, we specialize in transforming vehicles into personalized masterpieces that reflect your unique style and performance needs.</p>
+                <p>With years of experience and a commitment to excellence, House of Mods delivers top-tier craftsmanship and attention to detail on every project. Whether you're looking for performance upgrades, aesthetic enhancements, or custom fabrication, our team has the expertise to bring your vision to life.</p>
+                <p>We pride ourselves on using quality parts, providing honest service, and building lasting relationships with our clients. Your satisfaction and vehicle's performance are our top priorities.</p>
+            </div>
+        </section>
+
+        <!-- Hours Section -->
+        <section id="hours">
+            <h2>Business Hours</h2>
+            <div class="hours-grid">
+                <div class="day-hours">
+                    <span class="day">Monday</span>
+                    <span class="hours">9:00 AM - 6:00 PM</span>
+                </div>
+                <div class="day-hours">
+                    <span class="day">Tuesday</span>
+                    <span class="hours">9:00 AM - 6:00 PM</span>
+                </div>
+                <div class="day-hours">
+                    <span class="day">Wednesday</span>
+                    <span class="hours">9:00 AM - 6:00 PM</span>
+                </div>
+                <div class="day-hours">
+                    <span class="day">Thursday</span>
+                    <span class="hours">9:00 AM - 6:00 PM</span>
+                </div>
+                <div class="day-hours">
+                    <span class="day">Friday</span>
+                    <span class="hours">9:00 AM - 6:00 PM</span>
+                </div>
+                <div class="day-hours">
+                    <span class="day">Saturday</span>
+                    <span class="hours">Closed</span>
+                </div>
+                <div class="day-hours">
+                    <span class="day">Sunday</span>
+                    <span class="hours">Closed</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Location Section -->
+        <section id="location">
+            <h2>Visit Us</h2>
+            <p style="font-size: 1.1em; margin-bottom: 20px; color: #555;">
+                <strong>Address:</strong> 5100 N Rockwell Ave, Bethany, OK 73008<br>
+                <strong>Phone:</strong> <a href="tel:+14057870715" style="color: #e94560; text-decoration: none; font-weight: 600;">(405) 787-0715</a>
+            </p>
+            <div class="map-container">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3244.8976834793387!2d-97.6389896!3d35.5227561!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x87b205c91f855daf%3A0x8767ead4ed9aa4fd!2sHouse%20of%20Mods!5e0!3m2!1sen!2sus!4v1234567890123!5m2!1sen!2sus" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+        </section>
+
+        <!-- Reviews Section -->
+        <section id="reviews">
+            <h2>Customer Reviews</h2>
+            <div id="reviews-container"></div>
+            <button id="show-more-reviews" class="show-more-btn hidden"></button>
+        </section>
+
+        <!-- Contact Form Section -->
+        <section id="contact">
+            <h2>Get In Touch</h2>
+            <p style="font-size: 1.1em; margin-bottom: 25px; color: #555;">Have a project in mind? Fill out the form below and we'll get back to you as soon as possible.</p>
+            <form id="contact-form" class="form-grid">
+                <div class="form-group">
+                    <label for="name">Full Name *</label>
+                    <input type="text" id="name" name="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email Address *</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="phone">Phone Number</label>
+                    <input type="tel" id="phone" name="phone">
+                </div>
+                <div class="form-group">
+                    <label for="service">Service Interest</label>
+                    <select id="service" name="service">
+                        <option value="">Select a service...</option>
+                        <option value="performance">Performance Upgrades</option>
+                        <option value="aesthetic">Aesthetic Modifications</option>
+                        <option value="custom">Custom Fabrication</option>
+                        <option value="audio">Audio/Electronics</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="message">Message *</label>
+                    <textarea id="message" name="message" required placeholder="Tell us about your project..."></textarea>
+                </div>
+                <button type="submit">Send Message</button>
+                <div id="form-status"></div>
+            </form>
+        </section>
+
+        <!-- Square Payment Section -->
+        <section id="payment" class="payment-section">
+            <h2>Make a Payment</h2>
+            <p style="font-size: 1.1em; margin-bottom: 25px; color: #555; text-align: center;">Convenient and secure online payments powered by Square.</p>
+            <div id="payment-form">
+                <!-- Square Payment Form will be inserted here -->
+                <p style="text-align: center; color: #888; font-style: italic;">
+                    Payment integration will be activated once Square location ID is configured in the code.
+                    <br><br>
+                    <strong>To activate:</strong> Replace YOUR_LOCATION_ID in the script section with your actual Square location ID.
+                </p>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-info">
+                <p><strong>House of Mods</strong> - Premium Automotive Modifications</p>
+                <p>5100 N Rockwell Ave, Bethany, OK 73008</p>
+                <p><a href="tel:+14057870715">(405) 787-0715</a></p>
+                <p style="margin-top: 15px;">Monday - Friday: 9:00 AM - 6:00 PM</p>
+            </div>
+            <p style="margin-top: 20px; font-size: 0.9em; opacity: 0.8;">
+                &copy; 2025 House of Mods. All rights reserved.
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // Reviews Data
+        const reviews = [
+            { name: "Customer 1", rating: 5, body: "" },
+            { name: "Customer 2", rating: 5, body: "" },
+            { name: "Customer 3", rating: 5, body: "" },
+            { name: "Customer 4", rating: 5, body: "" },
+            { name: "Customer 5", rating: 5, body: "" }
+        ];
+
+        // Reviews Display Logic
+        let visibleReviews = 6;
+        const reviewsPerLoad = 6;
+        const reviewsContainer = document.getElementById('reviews-container');
+        const showMoreBtn = document.getElementById('show-more-reviews');
+
+        function displayReviews() {
+            reviewsContainer.innerHTML = '';
+            const toShow = Math.min(visibleReviews, reviews.length);
+            
+            for (let i = 0; i < toShow; i++) {
+                const review = reviews[i];
+                const reviewEl = document.createElement('div');
+                reviewEl.className = 'review';
+                reviewEl.innerHTML = `
+                    <div class="review-header">
+                        <span class="reviewer-name">${review.name}</span>
+                        <span class="stars">${'★'.repeat(review.rating)}</span>
+                    </div>
+                    ${review.body ? `<div class="review-body">${review.body}</div>` : ''}
+                `;
+                reviewsContainer.appendChild(reviewEl);
+            }
+
+            const remaining = reviews.length - visibleReviews;
+            if (remaining > 0) {
+                showMoreBtn.textContent = `Show ${remaining} More Review${remaining > 1 ? 's' : ''} (Total ${reviews.length})`;
+                showMoreBtn.classList.remove('hidden');
+            } else {
+                showMoreBtn.classList.add('hidden');
+            }
+        }
+
+        showMoreBtn.addEventListener('click', () => {
+            visibleReviews += reviewsPerLoad;
+            displayReviews();
+        });
+
+        // Contact Form Handler
+        const contactForm = document.getElementById('contact-form');
+        const formStatus = document.getElementById('form-status');
+
+        contactForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const formData = {
+                name: document.getElementById('name').value,
+                email: document.getElementById('email').value,
+                phone: document.getElementById('phone').value,
+                service: document.getElementById('service').value,
+                message: document.getElementById('message').value
+            };
+
+            // Show loading state
+            formStatus.innerHTML = '<p style="color: #555;">Sending message...</p>';
+
+            // Simulate form submission (replace with actual endpoint)
+            setTimeout(() => {
+                formStatus.innerHTML = '<div class="form-status success">Thank you for your message! We\'ll get back to you soon.</div>';
+                contactForm.reset();
+                
+                // Clear success message after 5 seconds
+                setTimeout(() => {
+                    formStatus.innerHTML = '';
+                }, 5000);
+            }, 1000);
+
+            // For actual implementation, use:
+            // fetch('YOUR_FORM_ENDPOINT', {
+            //     method: 'POST',
+            //     headers: { 'Content-Type': 'application/json' },
+            //     body: JSON.stringify(formData)
+            // })
+        });
+
+        // Initialize reviews display
+        displayReviews();
+
+        // Square Payment Integration
+        // IMPORTANT: Replace YOUR_LOCATION_ID below with your actual Square location ID
+        const SQUARE_LOCATION_ID = 'YOUR_LOCATION_ID';
+        
+        // Uncomment and configure when ready to use Square payments:
+        /*
+        const payments = Square.payments(SQUARE_APPLICATION_ID, SQUARE_LOCATION_ID);
+        
+        async function initializeCard(payments) {
+            const card = await payments.card();
+            await card.attach('#card-container');
+            return card;
+        }
+        
+        document.getElementById('card-button').addEventListener('click', async function(event) {
+            event.preventDefault();
+            const card = await initializeCard(payments);
+            const result = await card.tokenize();
+            if (result.status === 'OK') {
+                // Send result.token to your server for processing
+            }
+        });
+        */
+    </script>
+
+    <!-- Square Payment SDK (uncomment when ready to use) -->
+    <!--
+    <script type="text/javascript" src="https://sandbox.web.squarecdn.com/v1/square.js"></script>
+    -->
+</body>
+</html>
